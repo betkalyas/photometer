@@ -1,7 +1,7 @@
 <template>
   <a-layout style="min-height: 100vh;">
-    <a-layout-content style="margin: 16px;">
-      <div :style="{ padding: '24px', background: '#fff', minHeight: '360px' }">
+    <a-layout-content style="margin: 0px;">
+      <div class="canvas-container" :style="{ padding: '10px', background: '#fff' }">
         <Toolbar
           :drawingMode="drawingMode"
           @update:drawingMode="setDrawingMode"
@@ -10,6 +10,8 @@
           @zoom-in="zoomIn"
           @zoom-out="zoomOut"
           @reset-view="resetView"
+          @download-canvas="downloadCanvas"
+          @save-canvas="saveCanvas"
         />
         <canvas
           ref="canvasEl"
@@ -37,7 +39,7 @@
           <MenuFoldOutlined v-else />
         </a-button>
       </template>
-      <ShapeInfoSidebar :shape="selectedShape" @update:shape-dimensions="updateShapeDimensions" />
+      <ShapeInfoSidebar :shape="selectedShape" @update:shape-dimensions="updateShapeDimensions" @delete-shape="deleteShape" @activate-edit-mode="activateEditMode" />
     </a-layout-sider>
   </a-layout>
 </template>
@@ -53,6 +55,7 @@ const canvasEl = ref(null);
 const ctx = ref(null);
 const backgroundImage = ref(null);
 const backgroundImageScaled = ref(null);
+const imageFileName = ref('image'); // Default name
 
 const drawingMode = ref(null);
 const isDrawing = ref(false);
@@ -71,6 +74,10 @@ const offsetX = ref(0); // Pan offset X
 const offsetY = ref(0); // Pan offset Y
 const lastPanX = ref(0);
 const lastPanY = ref(0);
+const isDraggingNode = ref(false);
+const draggedNodeIndex = ref(null);
+const isDraggingShape = ref(false);
+const dragStartPoint = ref({ x: 0, y: 0 });
 
 onMounted(() => {
   if (canvasEl.value) {
@@ -88,6 +95,7 @@ const setDrawingMode = (mode) => {
 };
 
 const handleImageUpload = (file) => {
+  imageFileName.value = file.name.split('.').slice(0, -1).join('.') || 'image';
   const reader = new FileReader();
   reader.onload = (event) => {
     const img = new Image();
@@ -568,6 +576,31 @@ const handleMouseDown = (event) => {
       rightSidebarCollapsed.value = true; // Collapse sidebar
       redrawCanvas();
     }
+  } else if (drawingMode.value === "edit" && selectedShape.value && selectedShape.value.type === "polygon") {
+    const points = selectedShape.value.points;
+    let nodeHit = false;
+    // Check if a node is being dragged
+    for (let i = 0; i < points.length; i++) {
+      if (isNearPoint(x, y, points[i].x, points[i].y)) {
+        isDraggingNode.value = true;
+        draggedNodeIndex.value = i;
+        nodeHit = true;
+        break;
+      }
+    }
+
+    // If no node is dragged, check if an edge is dragged (whole shape move)
+    if (!nodeHit) {
+      for (let i = 0; i < points.length; i++) {
+        const p1 = points[i];
+        const p2 = points[(i + 1) % points.length];
+        if (isNearLine(x, y, p1.x, p1.y, p2.x, p2.y)) {
+          isDraggingShape.value = true;
+          dragStartPoint.value = { x, y };
+          break;
+        }
+      }
+    }
   }
 };
 
@@ -601,6 +634,22 @@ const handleMouseMove = (event) => {
     lastPanX.value = event.clientX;
     lastPanY.value = event.clientY;
     redrawCanvas();
+  } else if (drawingMode.value === "edit" && selectedShape.value) {
+    const { x, y } = getMousePos(event);
+    if (isDraggingNode.value && draggedNodeIndex.value !== null) {
+      selectedShape.value.points[draggedNodeIndex.value].x = x;
+      selectedShape.value.points[draggedNodeIndex.value].y = y;
+      redrawCanvas();
+    } else if (isDraggingShape.value) {
+      const dx = x - dragStartPoint.value.x;
+      const dy = y - dragStartPoint.value.y;
+      selectedShape.value.points.forEach(p => {
+        p.x += dx;
+        p.y += dy;
+      });
+      dragStartPoint.value = { x, y };
+      redrawCanvas();
+    }
   }
 };
 
@@ -612,6 +661,10 @@ const handleMouseUp = () => {
     isDrawing.value = false;
   } else if (drawingMode.value === "pan" && isDrawing.value) {
     isDrawing.value = false;
+  } else if (drawingMode.value === "edit") {
+    isDraggingNode.value = false;
+    draggedNodeIndex.value = null;
+    isDraggingShape.value = false;
   }
 };
 
@@ -666,6 +719,60 @@ watch(selectedShape, (newValue) => {
     rightSidebarCollapsed.value = false;
   }
 });
+
+const downloadCanvas = () => {
+  if (!canvasEl.value) return;
+
+  const originalZoomLevel = zoomLevel.value;
+  const originalOffsetX = offsetX.value;
+  const originalOffsetY = offsetY.value;
+
+  // Temporarily reset zoom and pan for download
+  zoomLevel.value = 1.0;
+  offsetX.value = 0;
+  offsetY.value = 0;
+  redrawCanvas(); // Redraw canvas at original scale
+
+  const dataURL = canvasEl.value.toDataURL('image/png');
+
+  // Restore original zoom and pan
+  zoomLevel.value = originalZoomLevel;
+  offsetX.value = originalOffsetX;
+  offsetY.value = originalOffsetY;
+  redrawCanvas(); // Redraw canvas to original view
+
+  const link = document.createElement('a');
+  link.href = dataURL;
+
+  const timestamp = new Date().toISOString().replace(/[:.-]/g, '');
+  link.download = `${imageFileName.value}_${timestamp}.png`;
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
+
+const saveCanvas = () => {
+  console.log('Save button clicked. (Functionality to be implemented)');
+};
+
+const deleteShape = (id) => {
+  const index = shapes.value.findIndex(s => s.id === id);
+  if (index !== -1) {
+    shapes.value.splice(index, 1);
+    selectedShape.value = null; // Deselect the shape after deleting
+    redrawCanvas();
+  }
+};
+
+const activateEditMode = (id) => {
+  // Ensure the correct shape is selected before activating edit mode
+  const shapeToEdit = shapes.value.find(s => s.id === id);
+  if (shapeToEdit) {
+    selectedShape.value = shapeToEdit;
+    setDrawingMode('edit'); // Set drawing mode to edit
+  }
+};
 </script>
 
 <style scoped>

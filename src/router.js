@@ -1,31 +1,45 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import LandingPage from './components/LandingPage.vue';
-import Dashboard from './components/Dashboard.vue';
-import DashboardHome from './components/DashboardHome.vue';
-
-
-import Canvas from './components/Canvas.vue';
 
 const routes = [
   {
     path: '/',
     name: 'Landing',
-    component: LandingPage,
+    component: () => import('./components/LandingPage.vue'),
   },
   {
     path: '/app',
-    component: Dashboard,
+    component: () => import('./components/Dashboard.vue'),
     redirect: '/app/home',
     children: [
       {
         path: 'home',
         name: 'DashboardHome',
-        component: DashboardHome,
+        component: () => import('./components/DashboardHome.vue'),
+      },
+      {
+        path: 'dashboard',
+        name: 'DashboardPage',
+        component: () => import('./components/DashboardPage.vue'),
+      },
+      {
+        path: 'chlore',
+        name: 'ChlorePage',
+        component: () => import('./components/ChlorePage.vue'),
+      },
+      {
+        path: 'metrics',
+        name: 'MetricsPage',
+        component: () => import('./components/MetricsPage.vue'),
+      },
+      {
+        path: 'settings',
+        name: 'SettingsPage',
+        component: () => import('./components/SettingsPage.vue'),
       },
       {
         path: 'canvas',
         name: 'Canvas',
-        component: Canvas,
+        component: () => import('./components/Canvas.vue'),
       },
     ],
   },

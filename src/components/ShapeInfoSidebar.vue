@@ -59,6 +59,13 @@
         <strong><LineOutlined /> Length:</strong> {{ shape.length }}px
       </p>
     </div>
+    <a-divider />
+    <a-button type="danger" @click="emit('delete-shape', shape.id)" block>
+      <DeleteOutlined /> Delete Shape
+    </a-button>
+    <a-button type="primary" @click="emit('activate-edit-mode', shape.id)" block style="margin-top: 10px;">
+      <EditOutlined /> Edit Mode
+    </a-button>
   </div>
 </template>
 
@@ -69,6 +76,8 @@ import {
   BorderOutlined,
   AimOutlined,
   LineOutlined,
+  DeleteOutlined,
+  EditOutlined,
 } from "@ant-design/icons-vue";
 import { Form, InputNumber, Input, Divider } from 'ant-design-vue';
 
@@ -76,7 +85,7 @@ const props = defineProps({
   shape: Object,
 });
 
-const emit = defineEmits(["update:shape-dimensions"]);
+const emit = defineEmits(["update:shape-dimensions", "delete-shape", "activate-edit-mode"]);
 
 const updateDimensions = () => {
   emit("update:shape-dimensions", {

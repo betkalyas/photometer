@@ -14,6 +14,6 @@ import Sidebar from './Sidebar.vue';
 import Navbar from './Navbar.vue';
 import MainContent from './MainContent.vue';
 
-const collapsed = ref(false);
+const collapsed = ref(true);
 const selectedKeys = ref(['1']);
 </script>
