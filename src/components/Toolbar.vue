@@ -70,6 +70,17 @@
       <a-button @click="zoomIn" title="Zoom In">
         <ZoomInOutlined />
       </a-button>
+      <a-input-number 
+        :value="zoomLevel ? Math.round(zoomLevel * 100) : 100" 
+        @change="updateZoomLevel" 
+        :min="50" 
+        :max="200" 
+        :step="10" 
+        addonAfter="%"
+        class="zoom-input"
+        size="small"
+        :controls="false"
+      />
       <a-button @click="zoomOut" title="Zoom Out">
         <ZoomOutOutlined />
       </a-button>
@@ -97,9 +108,11 @@ import {
   SaveOutlined,
 } from "@ant-design/icons-vue";
 import { Divider } from "ant-design-vue";
+import '../assets/css/toolbar.css';
 
 const props = defineProps({
   drawingMode: String,
+  zoomLevel: Number,
 });
 
 const emit = defineEmits([
@@ -111,6 +124,7 @@ const emit = defineEmits([
   "reset-view",
   "download-canvas",
   "save-canvas",
+  "update:zoom-level"
 ]);
 
 const setMode = (mode) => {
@@ -137,12 +151,15 @@ const zoomOut = () => {
 const resetView = () => {
   emit("reset-view");
 };
+
+const updateZoomLevel = (value) => {
+  // Ensure the value is within bounds (50-200%)
+  if (value >= 50 && value <= 200) {
+    emit("update:zoom-level", value / 100);
+  }
+};
 </script>
 
 <style scoped>
-.toolbar {
-  margin-bottom: 16px;
-  display: flex;
-  gap: 8px;
-}
+/* Styles moved to ../assets/css/toolbar.css */
 </style>

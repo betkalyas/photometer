@@ -1,0 +1,17 @@
+/* Main CSS file that imports all component styles */
+
+@import '../base.css';
+
+@import './canvas.css';
+@import './toolbar.css';
+@import './shape-info-sidebar.css';
+@import './landing-page.css';
+@import './sidebar.css';
+@import './navbar.css';
+@import './footer.css';
+@import './main-content.css';
+@import './dashboard.css';
+
+#app {
+  height: 100%;
+}

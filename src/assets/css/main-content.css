@@ -1,0 +1,9 @@
+.main-content {
+  margin: 0;
+}
+
+.main-content-wrapper {
+  padding: 24px;
+  background: #fff;
+  min-height: calc(100vh - 64px);
+}

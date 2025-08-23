@@ -71,6 +71,7 @@
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { HomeOutlined, PictureOutlined, DashboardOutlined, ExperimentOutlined, LineChartOutlined, SettingOutlined } from '@ant-design/icons-vue';
+import '../assets/css/sidebar.css';
 
 defineProps({
   collapsed: Boolean,
@@ -100,18 +101,5 @@ watch(route, (newRoute) => {
 </script>
 
 <style scoped>
-.logo {
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #001529; /* Match landing page dark background */
-}
-.logo img {
-  height: 32px;
-}
-
-.custom-sider {
-  background-color: #001529 !important; /* Ensure it overrides default Ant Design styles */
-}
+/* Styles moved to ../assets/css/sidebar.css */
 </style>

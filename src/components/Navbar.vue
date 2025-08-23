@@ -1,12 +1,12 @@
 <template>
-  <a-layout-header style="background: #fff; padding: 0 24px; display: flex; justify-content: space-between; align-items: center;">
+  <a-layout-header class="navbar-header">
     <h2>Photometer</h2>
     <a-dropdown>
       <a class="ant-dropdown-link" @click.prevent>
         <a-avatar>
           <template #icon><UserOutlined /></template>
         </a-avatar>
-        <span style="margin-left: 8px;">User Name</span>
+        <span class="user-info">User Name</span>
       </a>
       <template #overlay>
         <a-menu>
@@ -42,4 +42,5 @@ import {
   SettingOutlined,
   LogoutOutlined
 } from '@ant-design/icons-vue';
+import '../assets/css/navbar.css';
 </script>

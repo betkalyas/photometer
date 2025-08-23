@@ -1,0 +1,11 @@
+.navbar-header {
+  background: #fff;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-info {
+  margin-left: 8px;
+}

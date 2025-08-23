@@ -1,0 +1,31 @@
+.toolbar {
+  margin-bottom: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+.zoom-input {
+  width: 80px;
+  height: 24px;
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.zoom-input :deep(.ant-input-number-input) {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 12px;
+}
+
+.zoom-input :deep(.ant-input-number-handler-wrap) {
+  height: 22px;
+}
+
+.zoom-input :deep(.ant-input-number-handler) {
+  height: 11px;
+}
+
+.zoom-input :deep(.ant-input-number-addon-after) {
+  font-size: 12px;
+  padding: 0 4px;
+}

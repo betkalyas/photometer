@@ -1,0 +1,15 @@
+.logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #001529; /* Match landing page dark background */
+}
+
+.logo img {
+  height: 32px;
+}
+
+.custom-sider {
+  background-color: #001529 !important; /* Ensure it overrides default Ant Design styles */
+}
