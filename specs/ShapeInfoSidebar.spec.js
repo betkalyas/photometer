@@ -33,7 +33,7 @@ describe('ShapeInfoSidebar.vue', () => {
   it('emits update:shape-color event when color is changed', async () => {
     // Since we can't easily interact with the color picker in tests,
     // we'll test that the component has the correct structure
-    expect(wrapper.find('.color-picker').exists()).toBe(true);
+    expect(wrapper.find('.color-select').exists()).toBe(true);
   });
 
   it('emits delete-shape event when delete button is clicked', async () => {

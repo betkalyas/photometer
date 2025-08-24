@@ -1,8 +1,8 @@
 <template>
-  <a-layout-sider 
-    :collapsed="collapsed" 
-    collapsible 
-    @update:collapsed="newValue => emit('update:collapsed', newValue)"
+  <a-layout-sider
+    :collapsed="collapsed"
+    collapsible
+    @update:collapsed="(newValue) => emit('update:collapsed', newValue)"
     class="custom-sider"
   >
     <div class="logo">
@@ -10,11 +10,7 @@
         <img src="../assets/logo.svg" alt="logo" />
       </router-link>
     </div>
-    <a-menu 
-      theme="dark" 
-      mode="inline" 
-      v-model:selectedKeys="selectedKeys"
-    >
+    <a-menu theme="dark" mode="inline" v-model:selectedKeys="selectedKeys">
       <a-menu-item key="home" title="Home">
         <template #default>
           <router-link to="/app/home">
@@ -68,36 +64,47 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
-import { HomeOutlined, PictureOutlined, DashboardOutlined, ExperimentOutlined, LineChartOutlined, SettingOutlined } from '@ant-design/icons-vue';
-import '../assets/css/sidebar.css';
+import { ref, watch } from "vue";
+import { useRoute } from "vue-router";
+import {
+  HomeOutlined,
+  PictureOutlined,
+  DashboardOutlined,
+  ExperimentOutlined,
+  LineChartOutlined,
+  SettingOutlined,
+} from "@ant-design/icons-vue";
+import "../assets/css/sidebar.css";
 
 defineProps({
   collapsed: Boolean,
 });
-const emit = defineEmits(['update:collapsed']);
+const emit = defineEmits(["update:collapsed"]);
 
 const selectedKeys = ref([]); // Initialize as empty
 const route = useRoute();
 
-watch(route, (newRoute) => {
-  if (newRoute.path.includes('/app/home')) {
-    selectedKeys.value = ['home'];
-  } else if (newRoute.path.includes('/app/dashboard')) {
-    selectedKeys.value = ['dashboard'];
-  } else if (newRoute.path.includes('/app/chlore')) {
-    selectedKeys.value = ['chlore'];
-  } else if (newRoute.path.includes('/app/metrics')) {
-    selectedKeys.value = ['metrics'];
-  } else if (newRoute.path.includes('/app/settings')) {
-    selectedKeys.value = ['settings'];
-  } else if (newRoute.path.includes('/app/canvas')) {
-    selectedKeys.value = ['canvas'];
-  } else {
-    selectedKeys.value = []; // No matching route, no selection
-  }
-}, { immediate: true }); // Run immediately on component mount
+watch(
+  route,
+  (newRoute) => {
+    if (newRoute.path.includes("/app/home")) {
+      selectedKeys.value = ["home"];
+    } else if (newRoute.path.includes("/app/dashboard")) {
+      selectedKeys.value = ["dashboard"];
+    } else if (newRoute.path.includes("/app/chlore")) {
+      selectedKeys.value = ["chlore"];
+    } else if (newRoute.path.includes("/app/metrics")) {
+      selectedKeys.value = ["metrics"];
+    } else if (newRoute.path.includes("/app/settings")) {
+      selectedKeys.value = ["settings"];
+    } else if (newRoute.path.includes("/app/canvas")) {
+      selectedKeys.value = ["canvas"];
+    } else {
+      selectedKeys.value = []; // No matching route, no selection
+    }
+  },
+  { immediate: true }
+); // Run immediately on component mount
 </script>
 
 <style scoped>

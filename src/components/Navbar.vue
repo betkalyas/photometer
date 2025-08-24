@@ -36,11 +36,11 @@
 </template>
 
 <script setup>
-import { 
+import {
   UserOutlined,
   ProfileOutlined,
   SettingOutlined,
-  LogoutOutlined
-} from '@ant-design/icons-vue';
-import '../assets/css/navbar.css';
+  LogoutOutlined,
+} from "@ant-design/icons-vue";
+import "../assets/css/navbar.css";
 </script>

@@ -5,5 +5,5 @@
 </template>
 
 <script setup>
-import '../assets/css/footer.css';
+import "../assets/css/footer.css";
 </script>

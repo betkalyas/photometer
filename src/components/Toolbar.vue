@@ -55,6 +55,13 @@
       >
         <SelectOutlined />
       </a-button>
+      <a-button
+        @click="toggleSnap"
+        :type="snapEnabled ? 'primary' : 'default'"
+        title="Toggle Snapping"
+      >
+        <SnippetsOutlined />
+      </a-button>
     </a-button-group>
 
     <a-divider type="vertical" />
@@ -70,12 +77,12 @@
       <a-button @click="zoomIn" title="Zoom In">
         <ZoomInOutlined />
       </a-button>
-      <a-input-number 
-        :value="zoomLevel ? Math.round(zoomLevel * 100) : 100" 
-        @change="updateZoomLevel" 
-        :min="50" 
-        :max="200" 
-        :step="10" 
+      <a-input-number
+        :value="zoomLevel ? Math.round(zoomLevel * 100) : 100"
+        @change="updateZoomLevel"
+        :min="50"
+        :max="200"
+        :step="10"
         addonAfter="%"
         class="zoom-input"
         size="small"
@@ -92,7 +99,6 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from "vue";
 import {
   UploadOutlined,
   LineOutlined,
@@ -106,6 +112,7 @@ import {
   CompressOutlined,
   DownloadOutlined,
   SaveOutlined,
+  SnippetsOutlined, // For snapping toggle
 } from "@ant-design/icons-vue";
 import { Divider } from "ant-design-vue";
 import '../assets/css/toolbar.css';
@@ -113,6 +120,10 @@ import '../assets/css/toolbar.css';
 const props = defineProps({
   drawingMode: String,
   zoomLevel: Number,
+  snapEnabled: {
+    type: Boolean,
+    default: true
+  }
 });
 
 const emit = defineEmits([
@@ -124,7 +135,8 @@ const emit = defineEmits([
   "reset-view",
   "download-canvas",
   "save-canvas",
-  "update:zoom-level"
+  "update:zoom-level",
+  "update:snap-enabled"
 ]);
 
 const setMode = (mode) => {
@@ -157,6 +169,10 @@ const updateZoomLevel = (value) => {
   if (value >= 50 && value <= 200) {
     emit("update:zoom-level", value / 100);
   }
+};
+
+const toggleSnap = () => {
+  emit("update:snap-enabled", !props.snapEnabled);
 };
 </script>
 

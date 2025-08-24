@@ -7,5 +7,5 @@
 </template>
 
 <script setup>
-import '../assets/css/main-content.css';
+import "../assets/css/main-content.css";
 </script>

@@ -63,16 +63,21 @@
     <a-button type="danger" @click="emit('delete-shape', shape.id)" block>
       <DeleteOutlined /> Delete Shape
     </a-button>
-    <a-button type="primary" @click="emit('activate-edit-mode', shape.id)" block class="edit-button">
+    <a-button
+      type="primary"
+      @click="emit('activate-edit-mode', shape.id)"
+      block
+      class="edit-button"
+    >
       <EditOutlined /> Edit Mode
     </a-button>
     <a-divider />
     <h4>Appearance</h4>
     <a-form layout="vertical">
       <a-form-item label="Color">
-        <a-select 
-          :value="shape.color || getDefaultColor(shape.type)" 
-          @change="updateShapeColor" 
+        <a-select
+          :value="shape.color || getDefaultColor(shape.type)"
+          @change="updateShapeColor"
           class="color-select"
         >
           <a-select-option value="#ff0000">Red</a-select-option>
@@ -90,7 +95,6 @@
 </template>
 
 <script setup>
-import { defineProps, defineEmits } from 'vue';
 import {
   InfoCircleOutlined,
   BorderOutlined,
@@ -118,21 +122,21 @@ const updateDimensions = () => {
 
 const getDefaultColor = (type) => {
   switch (type) {
-    case 'line':
-      return '#ff0000'; // red
-    case 'polygon':
-      return '#0000ff'; // blue
-    case 'cotation':
-      return '#008000'; // green
+    case "line":
+      return "#ff0000"; // red
+    case "polygon":
+      return "#0000ff"; // blue
+    case "cotation":
+      return "#008000"; // green
     default:
-      return '#000000'; // black
+      return "#000000"; // black
   }
 };
 
 const updateShapeColor = (color) => {
   emit("update:shape-color", {
     id: props.shape.id,
-    color: color
+    color: color,
   });
 };
 </script>
