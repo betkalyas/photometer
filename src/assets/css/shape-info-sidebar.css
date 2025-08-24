@@ -1,9 +1,12 @@
 .sidebar {
-  background-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.75); /* 75% opacity */
   padding: 16px;
   box-sizing: border-box;
   overflow-y: auto;
-  height: calc(100% - 50px); /* Adjust for header */
+  height: calc(100% - 32px); /* Account for padding */
+  margin: 16px; /* Add margin for padding around the sidebar */
+  border-radius: 8px; /* Add rounded corners */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Add subtle shadow */
 }
 
 .dimension-input {

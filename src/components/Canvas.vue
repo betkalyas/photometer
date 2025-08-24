@@ -206,9 +206,8 @@ watch(zoomLevel, () => {
   top: 70px;
   right: 30px;
   width: 300px;
-  background: white;
+  background: transparent; /* Make background transparent so sidebar's background shows */
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   z-index: 1000;
   max-height: calc(100vh - 120px);
   overflow-y: auto;
