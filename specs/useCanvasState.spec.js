@@ -42,8 +42,8 @@ describe('useCanvasState', () => {
     expect(canvasState.imageFileName.value).toBe('image');
     expect(canvasState.zoomLevel.value).toBe(1.0);
     expect(canvasState.ZOOM_STEP).toBe(0.1);
-    expect(canvasState.MIN_ZOOM).toBe(0.5);
-    expect(canvasState.MAX_ZOOM).toBe(2.0);
+    expect(canvasState.MIN_ZOOM).toBe(0.25);
+    expect(canvasState.MAX_ZOOM).toBe(3.0);
   });
 
   it('provides a setDrawingMode function', () => {

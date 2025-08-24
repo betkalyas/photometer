@@ -19,8 +19,8 @@ export function useCanvasState() {
 
   const zoomLevel = ref(1.0); // Initial zoom level
   const ZOOM_STEP = 0.1; // How much to zoom in/out each time
-  const MIN_ZOOM = 0.5;
-  const MAX_ZOOM = 2.0;
+  const MIN_ZOOM = 0.25;
+  const MAX_ZOOM = 3.0;
   const offsetX = ref(0); // Pan offset X
   const offsetY = ref(0); // Pan offset Y
   const lastPanX = ref(0);
