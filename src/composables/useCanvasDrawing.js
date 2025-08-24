@@ -98,8 +98,9 @@ export function useCanvasDrawing(canvasState) {
     drawSnapPoints(ctx.value);
 
     shapes.value.forEach((shape) => {
-      const isShapeSelected = selectedShape.value !== null && shape.id === selectedShape.value.id;
-      
+      const isShapeSelected =
+        selectedShape.value !== null && shape.id === selectedShape.value.id;
+
       if (shape.type === "line") {
         drawLine(
           ctx.value,
@@ -112,13 +113,7 @@ export function useCanvasDrawing(canvasState) {
           shape
         );
       } else if (shape.type === "polygon") {
-        drawPolygon(
-          ctx.value,
-          shape,
-          false,
-          isShapeSelected,
-          zoomLevel.value
-        );
+        drawPolygon(ctx.value, shape, false, isShapeSelected, zoomLevel.value);
       } else if (shape.type === "cotation") {
         drawCotation(
           ctx.value,

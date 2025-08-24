@@ -20,6 +20,9 @@ The tests cover the following components and composables:
 - Added zoom level prop passing to the Toolbar component
 - Added zoom level update handling from the Toolbar component
 - Added color update handling from the ShapeInfoSidebar component
+- **Updated to take full width with floating sidebar**
+- **Fixed coordinate mapping issues with proper resize handling**
+- **Improved preview line drawing during polygon creation**
 
 ### Toolbar Component
 
@@ -89,3 +92,8 @@ All inline styles have been moved to external CSS files in `src/assets/css/`:
 - `main-content.css` - Styles for the MainContent component
 - `dashboard.css` - Styles for the Dashboard component
 - `main.css` - Main CSS file that imports all others
+
+## Component Documentation
+
+For detailed documentation of the Canvas component, see:
+- `specs/CANVAS_COMPONENT.md` - Complete documentation of the Canvas component

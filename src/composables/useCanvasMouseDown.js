@@ -1,4 +1,4 @@
-import { useCanvasInteractions } from "./useCanvasInteractions";
+// Composable to handle mouse down events on the canvas
 
 export function useCanvasMouseDown(
   canvasState,

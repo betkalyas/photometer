@@ -1,51 +1,40 @@
 <template>
-  <a-layout class="canvas-layout">
-    <a-layout-content class="canvas-content">
-      <div class="canvas-container">
-        <Toolbar
-          :drawingMode="drawingMode"
-          :zoomLevel="zoomLevel"
-          :snapEnabled="snapEnabled"
-          @update:drawingMode="setDrawingMode"
-          @upload-image="handleImageUpload"
-          @clear-canvas="clearCanvas"
-          @zoom-in="zoomIn"
-          @zoom-out="zoomOut"
-          @reset-view="resetView"
-          @download-canvas="downloadCanvas"
-          @save-canvas="saveCanvas"
-          @update:zoom-level="setZoomLevel"
-          @update:snap-enabled="(val) => (snapEnabled = val)"
-        />
-        <canvas
-          ref="canvasEl"
-          class="canvas-element"
-          @mousedown="handleMouseDown"
-          @mousemove="handleMouseMove"
-          @mouseup="handleMouseUp"
-          @wheel="handleWheel"
-        ></canvas>
-      </div>
-    </a-layout-content>
-    <a-layout-sider
-      :collapsed="rightSidebarCollapsed"
-      @update:collapsed="(val) => (rightSidebarCollapsed = val)"
-      :width="250"
-      :collapsedWidth="0"
-      theme="light"
-      collapsible
-      reverseArrow
-      class="right-sidebar"
-    >
-      <template #trigger>
+  <div class="canvas-fullscreen">
+    <Toolbar
+      :drawingMode="drawingMode"
+      :zoomLevel="zoomLevel"
+      :snapEnabled="snapEnabled"
+      @update:drawingMode="setDrawingMode"
+      @upload-image="handleImageUpload"
+      @clear-canvas="clearCanvas"
+      @zoom-in="zoomIn"
+      @zoom-out="zoomOut"
+      @reset-view="resetView"
+      @download-canvas="downloadCanvas"
+      @save-canvas="saveCanvas"
+      @update:zoom-level="setZoomLevel"
+      @update:snap-enabled="(val) => (snapEnabled.value = val)"
+    />
+    <div class="canvas-wrapper">
+      <canvas
+        ref="canvasEl"
+        class="canvas-element"
+        @mousedown="handleMouseDown"
+        @mousemove="handleMouseMove"
+        @mouseup="handleMouseUp"
+        @wheel="handleWheel"
+      ></canvas>
+    </div>
+    <div v-if="selectedShape && !rightSidebarCollapsed" class="floating-sidebar">
+      <div class="sidebar-header">
         <a-button
           type="text"
-          @click="rightSidebarCollapsed = !rightSidebarCollapsed"
+          @click="rightSidebarCollapsed = true"
+          class="close-button"
         >
-          <MenuUnfoldOutlined v-if="rightSidebarCollapsed" />
-          <MenuFoldOutlined v-else />
+          <CloseOutlined />
         </a-button>
-      </template>
+      </div>
       <ShapeInfoSidebar
         :shape="selectedShape"
         @update:shape-dimensions="updateShapeDimensions"
@@ -53,16 +42,15 @@
         @activate-edit-mode="activateEditMode"
         @update:shape-color="updateShapeColor"
       />
-    </a-layout-sider>
-  </a-layout>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { onMounted } from "vue";
+import { onMounted, onUnmounted, watch } from "vue";
 import Toolbar from "./Toolbar.vue";
 import ShapeInfoSidebar from "./ShapeInfoSidebar.vue";
-import { Layout, Button } from "ant-design-vue";
-import { MenuUnfoldOutlined, MenuFoldOutlined } from "@ant-design/icons-vue";
+import { CloseOutlined } from "@ant-design/icons-vue";
 import { useCanvas } from "../composables/useCanvas";
 import "../assets/css/canvas.css";
 
@@ -96,6 +84,7 @@ const {
   selectedShape,
   zoomLevel,
   shapes,
+  snapEnabled,
 
   // Methods
   handleMouseDown,
@@ -118,7 +107,32 @@ const {
   setZoomLevel,
 } = useCanvas();
 
-// Set up canvas context on mount and ensure all shapes have IDs
+// Resize observer to handle canvas resizing
+let resizeObserver = null;
+
+/**
+ * Update canvas dimensions to match its display size
+ * This ensures that the canvas drawing surface matches its CSS dimensions
+ * which is critical for proper mouse coordinate mapping
+ */
+const updateCanvasSize = () => {
+  if (canvasEl.value) {
+    const displayWidth = canvasEl.value.clientWidth;
+    const displayHeight = canvasEl.value.clientHeight;
+    
+    // Only update if dimensions have changed to avoid unnecessary redraws
+    if (canvasEl.value.width !== displayWidth || canvasEl.value.height !== displayHeight) {
+      canvasEl.value.width = displayWidth;
+      canvasEl.value.height = displayHeight;
+      redrawCanvas();
+    }
+  }
+};
+
+/**
+ * Set up canvas context on mount and ensure all shapes have IDs
+ * Also set up resize handling to maintain proper canvas dimensions
+ */
 onMounted(() => {
   // Assign IDs to any existing shapes that don't have them
   // This ensures backward compatibility with shapes created before ID support
@@ -130,16 +144,84 @@ onMounted(() => {
     });
   }
 
+  // Set initial canvas size
+  updateCanvasSize();
+
+  // Set up resize observer to handle canvas resizing
+  // This ensures the canvas drawing surface dimensions match the display dimensions
+  if (window.ResizeObserver && canvasEl.value) {
+    resizeObserver = new ResizeObserver(updateCanvasSize);
+    resizeObserver.observe(canvasEl.value);
+  } else {
+    // Fallback to window resize event for older browsers
+    window.addEventListener('resize', updateCanvasSize);
+  }
+});
+
+/**
+ * Clean up resize observer to prevent memory leaks
+ */
+onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect();
+  } else {
+    window.removeEventListener('resize', updateCanvasSize);
+  }
+});
+
+/**
+ * Watch for zoom level changes and redraw to apply transformations
+ */
+watch(zoomLevel, () => {
   redrawCanvas();
 });
 </script>
 
 <style scoped>
-.canvas-layout {
-  min-height: 100vh;
+.canvas-fullscreen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding: 10px;
+  box-sizing: border-box;
 }
 
-.canvas-content {
-  margin: 0px;
+.canvas-wrapper {
+  flex: 1;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.canvas-element {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.floating-sidebar {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  width: 300px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.close-button {
+  font-size: 16px;
 }
 </style>

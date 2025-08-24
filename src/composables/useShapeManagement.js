@@ -1,13 +1,7 @@
+// src/composables/useShapeManagement.js
+
 export function useShapeManagement(canvasState, canvasDrawing) {
-  const {
-    shapes,
-    selectedShape,
-    currentLine,
-    currentPolygon,
-    currentCotation,
-    drawingMode,
-    lastClickTime,
-  } = canvasState;
+  const { shapes, selectedShape } = canvasState;
 
   const { redrawCanvas } = canvasDrawing;
 

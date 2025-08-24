@@ -49,6 +49,19 @@ This is a Vue 3 application built with Vite that provides image analysis and dra
 - Real-time color updates on the canvas
 - Color persistence for shapes
 
+## Recent Improvements
+
+### Canvas Layout and Usability
+- Canvas now takes full width with small padding around edges
+- Shape information sidebar converted to floating panel that can be dismissed completely
+- Improved visual design and layout consistency
+
+### Coordinate System Fixes
+- Fixed coordinate mapping issues that occurred when resizing the canvas
+- Added automatic canvas resizing using ResizeObserver
+- Implemented proper preview line drawing during polygon creation
+- Ensured consistent mouse coordinate mapping regardless of zoom level or pan position
+
 ## Recommended IDE Setup
 
 [VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).

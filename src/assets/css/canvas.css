@@ -1,13 +1,11 @@
-.right-sidebar {
-  background: #fff;
-  border-left: 1px solid #f0f0f0;
-}
-
 .canvas-container {
-  padding: 10px;
+  padding: 0;
   background: #fff;
+  width: 100%;
+  height: 100%;
 }
 
 .canvas-element {
-  border: 1px solid #ccc;
+  border: none;
+  display: block;
 }

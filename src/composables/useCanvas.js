@@ -49,8 +49,15 @@ export function useCanvas() {
     // Only check for deselection when we have a selected shape
     if (canvasState.selectedShape.value !== null) {
       // Define modes where we should NOT check for deselection (active interaction modes)
-      const activeModes = ["line", "polygon", "cotation", "pan", "delete", "edit"];
-      
+      const activeModes = [
+        "line",
+        "polygon",
+        "cotation",
+        "pan",
+        "delete",
+        "edit",
+      ];
+
       // If we're not in an active mode, check for deselection
       if (!activeModes.includes(canvasState.drawingMode.value)) {
         const { x, y } = canvasInteractions.getMousePos(event);

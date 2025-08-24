@@ -1,4 +1,4 @@
-import { useCanvasInteractions } from "./useCanvasInteractions";
+// Composable for handling deselection of shapes on the canvas
 
 export function useCanvasDeselect(
   canvasState,

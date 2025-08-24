@@ -38,7 +38,7 @@ The canvas redraws on every mouse move during drawing operations.
 ### Propositions
 - **Implement Throttling**: Add throttling to `handleMouseMove` to prevent excessive redraws during continuous operations.
 - **Use `useEventListener`**: Consider using VueUse's `useEventListener` for better event listener management.
-- **Add Canvas Size Optimization**: Implement dynamic canvas sizing based on container dimensions with a `ResizeObserver`.
+- **Add Canvas Size Optimization**: Implement dynamic canvas sizing based on container dimensions with a `ResizeObserver`. **(IMPLEMENTED)**
 
 ## 5. User Experience Improvements
 
@@ -49,7 +49,7 @@ The UI provides basic functionality with a toolbar and sidebar.
 - **Add Keyboard Shortcuts**: Implement keyboard shortcuts for common actions (e.g., Ctrl+Z for undo, Delete for deleting shapes).
 - **Improve Zoom Controls**: Add a dropdown with preset zoom levels (25%, 50%, 100%, 200%).
 - **Add Loading States**: Implement loading indicators for image uploads and save operations.
-- **Enhance Right Sidebar**: Add a default message when no shape is selected instead of hiding the entire sidebar content.
+- **Enhance Right Sidebar**: Add a default message when no shape is selected instead of hiding the entire sidebar content. **(PARTIALLY ADDRESSED - Sidebar is now floating and can be dismissed)**
 
 ## 6. Code Quality & Maintainability
 
@@ -58,7 +58,7 @@ The component uses a clean composable architecture.
 
 ### Propositions
 - **Add Error Boundaries**: Implement error handling for canvas operations (e.g., when getContext fails).
-- **Add Proper Cleanup**: Ensure all event listeners and observers are properly cleaned up in `onUnmounted`.
+- **Add Proper Cleanup**: Ensure all event listeners and observers are properly cleaned up in `onUnmounted`. **(PARTIALLY ADDRESSED - ResizeObserver cleanup implemented)**
 - **Improve Naming Conventions**: Consider renaming `rightSidebarCollapsed` to `isRightSidebarCollapsed` for clarity.
 
 ## 7. Accessibility
@@ -97,6 +97,6 @@ Supports basic drawing operations.
 Uses external CSS files which is good for separation.
 
 ### Propositions
-- **Add Responsive Design**: Implement responsive behavior for different screen sizes.
+- **Add Responsive Design**: Implement responsive behavior for different screen sizes. **(PARTIALLY ADDRESSED - Canvas now takes full width)**
 - **Enhance Visual Feedback**: Add visual indicators for active tools and hover states.
 - **Improve Canvas Styling**: Add a more distinctive border or shadow to make the canvas stand out.
