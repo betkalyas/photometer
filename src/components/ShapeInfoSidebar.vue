@@ -31,6 +31,14 @@
         <a-form-item label="Surface (m²)">
           <a-input v-model:value="shape.surface" readonly />
         </a-form-item>
+        <a-form-item label="Surface Background Color">
+          <input
+            type="color"
+            :value="shape.surfaceBackgroundColor || '#ffffff'"
+            @input="updateSurfaceBackgroundColor"
+            class="color-picker"
+          />
+        </a-form-item>
       </a-form>
     </div>
     <div v-else-if="shape.type === 'cotation'">
@@ -97,6 +105,13 @@ const updateDimensions = () => {
     longueur: props.shape.longueur,
     largeur: props.shape.largeur,
     id: props.shape.id, // Assuming shape has an ID for identification
+  });
+};
+
+const updateSurfaceBackgroundColor = (event) => {
+  emit("update:shape-dimensions", {
+    surfaceBackgroundColor: event.target.value,
+    id: props.shape.id,
   });
 };
 

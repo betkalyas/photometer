@@ -39,17 +39,39 @@ export function drawPolygon(ctx, shape, inProgress = false, isSelected = false, 
 
     // Draw node labels for polygons
     if (points.length > 0) {
-      ctx.fillStyle = "black" // Label color
-      ctx.font = `${14 / zoomLevel}px Arial` // Adjust font size for zoom
+      // Calculate centroid of the polygon for label positioning
+      let centerX = 0
+      let centerY = 0
+      for (let i = 0; i < points.length; i++) {
+        centerX += points[i].x
+        centerY += points[i].y
+      }
+      centerX /= points.length
+      centerY /= points.length
+
+      // Use the same color as the shape for labels
+      ctx.fillStyle = shapeColor
+      // Make the font bold
+      ctx.font = `bold ${14 / zoomLevel}px Arial` // Adjust font size for zoom
       ctx.textAlign = "center"
       ctx.textBaseline = "middle"
 
       points.forEach((point, index) => {
         const label = String.fromCharCode(65 + index) // A, B, C...
-        // Position the label slightly offset from the point
-        const labelOffsetX = 10 / zoomLevel
-        const labelOffsetY = 10 / zoomLevel
-        ctx.fillText(label, point.x + labelOffsetX, point.y + labelOffsetY)
+        
+        // Position the label inside the polygon by moving it from the vertex toward the centroid
+        // Calculate direction vector from vertex to centroid
+        const dx = centerX - point.x
+        const dy = centerY - point.y
+        
+        // Normalize and scale the vector to position the label inside the polygon
+        const distance = Math.sqrt(dx * dx + dy * dy)
+        const scale = distance > 0 ? Math.min(15 / zoomLevel, distance * 0.3) / distance : 0
+        
+        const labelX = point.x + dx * scale
+        const labelY = point.y + dy * scale
+        
+        ctx.fillText(label, labelX, labelY)
       })
     }
 
@@ -66,7 +88,8 @@ export function drawPolygon(ctx, shape, inProgress = false, isSelected = false, 
       centerY /= points.length
 
       const surfaceText = `${shape.surface} m²`
-      ctx.font = `${16 / zoomLevel}px Arial` // Adjust font size for zoom
+      // Make the font bold for surface text as well
+      ctx.font = `bold ${16 / zoomLevel}px Arial` // Adjust font size for zoom
       ctx.textAlign = "center"
       ctx.textBaseline = "middle"
 
@@ -75,8 +98,10 @@ export function drawPolygon(ctx, shape, inProgress = false, isSelected = false, 
       const textWidth = textMetrics.width
       const textHeight = 16 / zoomLevel // Approximate text height
 
-      // Draw white background rectangle
-      ctx.fillStyle = "rgba(255, 255, 255, 0.8)" // White with some transparency
+      // Draw background rectangle with customizable color
+      // Default to white with some transparency, but allow customization
+      const backgroundColor = shape.surfaceBackgroundColor || "rgba(255, 255, 255, 0.8)"
+      ctx.fillStyle = backgroundColor
       ctx.fillRect(
         centerX - textWidth / 2 - 5 / zoomLevel, // Add padding
         centerY - textHeight / 2 - 5 / zoomLevel,
@@ -84,8 +109,8 @@ export function drawPolygon(ctx, shape, inProgress = false, isSelected = false, 
         textHeight + 10 / zoomLevel
       )
 
-      // Draw text
-      ctx.fillStyle = "black"
+      // Draw text with the same color as the shape
+      ctx.fillStyle = shapeColor
       ctx.fillText(surfaceText, centerX, centerY)
     }
   }
@@ -136,7 +161,8 @@ export function drawCotation(ctx, startX, startY, endX, endY, length, isSelected
 
   // Draw text
   ctx.fillStyle = isSelected ? "yellow" : shapeColor
-  ctx.font = `${12 / zoomLevel}px Arial` // Adjust font size for zoom
+  // Make the font bold
+  ctx.font = `bold ${12 / zoomLevel}px Arial` // Adjust font size for zoom
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
 

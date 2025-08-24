@@ -5,13 +5,16 @@ export function useShapeManagement(canvasState, canvasDrawing) {
 
   const { redrawCanvas } = canvasDrawing;
 
-  const updateShapeDimensions = ({ longueur, largeur, id }) => {
+  const updateShapeDimensions = ({ longueur, largeur, surfaceBackgroundColor, id }) => {
     const shapeIndex = shapes.value.findIndex((s) => s.id === id);
     if (shapeIndex !== -1) {
       const shape = shapes.value[shapeIndex];
-      shape.longueur = longueur;
-      shape.largeur = largeur;
-      shape.surface = (longueur * largeur).toFixed(2); // Calculate surface and format to 2 decimal places
+      if (longueur !== undefined) shape.longueur = longueur;
+      if (largeur !== undefined) shape.largeur = largeur;
+      if (surfaceBackgroundColor !== undefined) shape.surfaceBackgroundColor = surfaceBackgroundColor;
+      if (longueur !== undefined && largeur !== undefined) {
+        shape.surface = (longueur * largeur).toFixed(2); // Calculate surface and format to 2 decimal places
+      }
     }
   };
 
