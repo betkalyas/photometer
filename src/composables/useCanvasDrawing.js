@@ -98,6 +98,8 @@ export function useCanvasDrawing(canvasState) {
     drawSnapPoints(ctx.value);
 
     shapes.value.forEach((shape) => {
+      const isShapeSelected = selectedShape.value !== null && shape.id === selectedShape.value.id;
+      
       if (shape.type === "line") {
         drawLine(
           ctx.value,
@@ -105,7 +107,7 @@ export function useCanvasDrawing(canvasState) {
           shape.startY,
           shape.endX,
           shape.endY,
-          shape === selectedShape.value,
+          isShapeSelected,
           zoomLevel.value,
           shape
         );
@@ -114,7 +116,7 @@ export function useCanvasDrawing(canvasState) {
           ctx.value,
           shape,
           false,
-          shape === selectedShape.value,
+          isShapeSelected,
           zoomLevel.value
         );
       } else if (shape.type === "cotation") {
@@ -125,7 +127,7 @@ export function useCanvasDrawing(canvasState) {
           shape.endX,
           shape.endY,
           shape.length,
-          shape === selectedShape.value,
+          isShapeSelected,
           zoomLevel.value,
           shape
         );

@@ -8,12 +8,8 @@ export function useCanvasDeselect(
   const { redrawCanvas } = canvasDrawing;
 
   const handleDeselect = (x, y) => {
-    // If we're in select mode (drawingMode is null) and we have a selected shape,
-    // check if we clicked on empty space to deselect it
-    if (
-      canvasState.drawingMode.value === null &&
-      canvasState.selectedShape.value !== null
-    ) {
+    // If we have a selected shape, check if we clicked on empty space to deselect it
+    if (canvasState.selectedShape.value !== null) {
       let shapeHit = false;
 
       // Check if we hit any shape
