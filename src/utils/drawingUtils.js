@@ -75,6 +75,70 @@ export function drawPolygon(ctx, shape, inProgress = false, isSelected = false, 
       })
     }
 
+    // Draw edge dimension labels (AB, BC values) for polygons with at least 3 points
+    if (points.length >= 3) {
+      // Use the same color as the shape for edge labels
+      ctx.fillStyle = shapeColor
+      // Make the font bold
+      ctx.font = `bold ${12 / zoomLevel}px Arial` // Adjust font size for zoom
+      ctx.textAlign = "center"
+      ctx.textBaseline = "middle"
+
+      // Draw dimension value for AB edge (from A to B) if it exists
+      if (points.length >= 2 && shape.longueur !== undefined && shape.longueur !== null) {
+        const p1 = points[0] // Point A
+        const p2 = points[1] // Point B
+        
+        // Calculate midpoint of the edge
+        const midX = (p1.x + p2.x) / 2
+        const midY = (p1.y + p2.y) / 2
+        
+        // Calculate edge vector
+        const edgeDx = p2.x - p1.x
+        const edgeDy = p2.y - p1.y
+        
+        // Calculate perpendicular vector for label offset
+        const length = Math.sqrt(edgeDx * edgeDx + edgeDy * edgeDy)
+        const perpDx = -edgeDy / length
+        const perpDy = edgeDx / length
+        
+        // Position label with offset from the edge
+        const labelOffset = 20 / zoomLevel
+        const labelX = midX + perpDx * labelOffset
+        const labelY = midY + perpDy * labelOffset
+        
+        // Show the AB dimension value
+        ctx.fillText(`${shape.longueur}m`, labelX, labelY)
+      }
+
+      // Draw dimension value for BC edge (from B to C) if it exists
+      if (points.length >= 3 && shape.largeur !== undefined && shape.largeur !== null) {
+        const p1 = points[1] // Point B
+        const p2 = points[2] // Point C
+        
+        // Calculate midpoint of the edge
+        const midX = (p1.x + p2.x) / 2
+        const midY = (p1.y + p2.y) / 2
+        
+        // Calculate edge vector
+        const edgeDx = p2.x - p1.x
+        const edgeDy = p2.y - p1.y
+        
+        // Calculate perpendicular vector for label offset
+        const length = Math.sqrt(edgeDx * edgeDx + edgeDy * edgeDy)
+        const perpDx = -edgeDy / length
+        const perpDy = edgeDx / length
+        
+        // Position label with offset from the edge
+        const labelOffset = 20 / zoomLevel
+        const labelX = midX + perpDx * labelOffset
+        const labelY = midY + perpDy * labelOffset
+        
+        // Show the BC dimension value
+        ctx.fillText(`${shape.largeur}m`, labelX, labelY)
+      }
+    }
+
     // Display surface in the center of the polygon
     if (shape.surface !== null && shape.surface !== undefined) {
       // Calculate centroid of the polygon

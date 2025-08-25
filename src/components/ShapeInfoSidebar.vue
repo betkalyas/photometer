@@ -12,7 +12,7 @@
       <a-divider />
       <h4>Dimensions</h4>
       <a-form layout="vertical">
-        <a-form-item label="Longueur (m)">
+        <a-form-item label="AB">
           <a-input-number
             v-model:value="shape.longueur"
             :min="0"
@@ -20,7 +20,7 @@
             class="dimension-input"
           />
         </a-form-item>
-        <a-form-item label="Largeur (m)">
+        <a-form-item label="BC">
           <a-input-number
             v-model:value="shape.largeur"
             :min="0"
